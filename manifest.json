@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Customer Service Auto Capture",
+  "version": "1.1",
+  "description": "Automatically captures customer data from popup and sends to Google Sheets",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://eluxcti.minphone.com.tw:8002/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://eluxcti.minphone.com.tw:8002/electrolux/as_cti.php*"
+      ],
+      "js": ["mainpage.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "http://eluxcti.minphone.com.tw:8002/electrolux/as_ctiV2FRM.php*"
+      ],
+      "js": ["popup.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    }
+  ]
+}
